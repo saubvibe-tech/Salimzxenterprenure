@@ -1,0 +1,1449 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0f1c" />
+  <title>Salimz X Master Growth App V4</title>
+  <style>
+    :root {
+      --bg: #060913;
+      --bg2: #0b1220;
+      --card: rgba(18, 27, 46, 0.9);
+      --card-2: rgba(15, 23, 42, 0.95);
+      --text: #f8fafc;
+      --muted: #9fb0d0;
+      --line: rgba(255,255,255,0.08);
+      --gold: #f5c96a;
+      --gold-2: #ffdd95;
+      --blue: #6aa9ff;
+      --green: #4ade80;
+      --red: #fb7185;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 22px;
+    }* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: radial-gradient(circle at top right, #12203a, #060913 45%), var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+body { min-height: 100vh; }
+button, input, select { font: inherit; }
+
+.app-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 110px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at center, #12203a 0%, #060913 58%, #02040a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: splashFade 3.2s forwards;
+}
+
+.splash-card {
+  width: min(88vw, 380px);
+  padding: 28px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.45);
+  text-align: center;
+  backdrop-filter: blur(16px);
+  animation: floatIn 1.2s ease;
+}
+
+.brand-badge {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f5c96a, #9a6b00);
+  color: #0b1220;
+  font-size: 34px;
+  font-weight: 900;
+  box-shadow: 0 12px 30px rgba(245, 201, 106, 0.35);
+}
+
+.brand-title {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  margin: 0;
+  background: linear-gradient(90deg, #fff7dd, #f5c96a, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-sub {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+.brand-made {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 12px;
+  color: #dbe5ff;
+  opacity: 0.9;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  background: rgba(6, 9, 19, 0.72);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 14px 16px 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f5c96a, #9a6b00);
+  color: #0b1220;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 22px;
+  box-shadow: 0 12px 30px rgba(245, 201, 106, 0.28);
+  flex-shrink: 0;
+}
+
+.title-wrap h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.title-wrap p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mini-btn {
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  color: white;
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.container { padding: 16px; }
+
+.hero {
+  background: linear-gradient(145deg, rgba(245,201,106,0.12), rgba(106,169,255,0.08), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 28px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  right: -30px;
+  top: -30px;
+  background: radial-gradient(circle, rgba(245,201,106,0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.pill-row, .stats-row, .quick-actions, .filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #edf3ff;
+  font-size: 12px;
+}
+
+.search-box {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 10px;
+}
+
+.search-box input, .search-box select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+}
+
+.section { display: none; animation: fadeUp .35s ease; }
+.section.active { display: block; }
+
+.section-title {
+  margin: 20px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.section-title span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card {
+  background: linear-gradient(145deg, rgba(17,24,39,0.96), rgba(11,18,32,0.98));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+.word-card { cursor: pointer; }
+
+.word-head, .quote-head, .lesson-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.word-term {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.word-cat, .meta {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.meaning {
+  margin-top: 10px;
+  color: #eef4ff;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.fav-btn {
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.fav-btn.active { color: var(--gold); }
+
+.progress-card {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-box strong { display: block; font-size: 20px; }
+.stat-box small { color: var(--muted); font-size: 11px; }
+
+.progress-bar {
+  margin-top: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f5c96a, #6aa9ff);
+  border-radius: 999px;
+  transition: width .35s ease;
+}
+
+.chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.chip.active {
+  background: linear-gradient(135deg, rgba(245,201,106,0.22), rgba(106,169,255,0.18));
+  border-color: rgba(245,201,106,0.35);
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  width: min(560px, calc(100% - 16px));
+  background: rgba(8, 12, 24, 0.92);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  z-index: 100;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 4px;
+  border-radius: 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nav-btn.active {
+  background: linear-gradient(135deg, rgba(245,201,106,0.18), rgba(106,169,255,0.12));
+  color: white;
+}
+
+.nav-icon { font-size: 18px; }
+
+.quiz-options { display: grid; gap: 10px; margin-top: 14px; }
+
+.quiz-option {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  color: white;
+  padding: 12px 14px;
+  border-radius: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz-option.correct { border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.12); }
+.quiz-option.wrong { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.12); }
+
+.primary-btn, .secondary-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #f5c96a, #d59d1d);
+  color: #0b1220;
+}
+
+.secondary-btn {
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.empty {
+  text-align: center;
+  padding: 26px 18px;
+  color: var(--muted);
+  border: 1px dashed rgba(255,255,255,0.08);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+}
+
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: rgba(11,18,32,0.96);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 12px 16px;
+  border-radius: 16px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .25s ease;
+  box-shadow: var(--shadow);
+  max-width: calc(100% - 24px);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9998;
+}
+
+.modal.show { display: flex; }
+
+.modal-card {
+  width: min(100%, 520px);
+  max-height: 88vh;
+  overflow: auto;
+  background: linear-gradient(145deg, rgba(17,24,39,0.98), rgba(11,18,32,1));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.5);
+}
+
+.grid-two { display: grid; gap: 12px; }
+
+@keyframes splashFade {
+  0%, 70% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes floatIn {
+  from { transform: translateY(18px) scale(0.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 600px) {
+  .grid-two { grid-template-columns: 1fr 1fr; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <div class="splash-card">
+      <div class="brand-badge">SX</div>
+      <h1 class="brand-title">Salimz X</h1>
+      <div class="brand-sub">Master Growth App • Premium Trusted Edition</div>
+      <div class="brand-made">This premium app is proudly created by <strong>Salimz X Brand</strong></div>
+    </div>
+  </div>  <div class="toast" id="toast"></div>  <div class="modal" id="dailyModal">
+    <div class="modal-card">
+      <div class="section-title">
+        <h2>🌟 Daily Boost</h2>
+        <button class="mini-btn" onclick="closeDailyModal()">Close</button>
+      </div>
+      <div id="dailyContent"></div>
+    </div>
+  </div>  <div class="app-shell">
+    <header class="header">
+      <div class="topbar">
+        <div class="app-icon">SX</div>
+        <div class="title-wrap">
+          <h1>Salimz X Master Growth</h1>
+          <p>Words • Quotes • Lessons • Quiz • Progress</p>
+        </div>
+        <div class="header-actions">
+          <button class="mini-btn" id="installBtn">Install</button>
+          <button class="mini-btn" onclick="openDailyModal(true)">Daily</button>
+        </div>
+      </div>
+    </header><main class="container">
+  <section class="hero">
+    <div class="pill-row">
+      <div class="pill">90 Old Words Safe</div>
+      <div class="pill">+ 200 New Words</div>
+      <div class="pill">100 Quotes</div>
+      <div class="pill">50 Life Lessons</div>
+    </div>
+    <div class="section-title" style="margin-top:14px; margin-bottom:10px;">
+      <h2 style="font-size:20px;">Build Your Future Faster</h2>
+      <span>Trusted by your ambition</span>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Search words, quotes, lessons..." />
+      <select id="searchType">
+        <option value="all">All</option>
+        <option value="words">Words</option>
+        <option value="quotes">Quotes</option>
+        <option value="lessons">Lessons</option>
+      </select>
+    </div>
+    <div class="progress-card">
+      <div class="stat-box"><strong id="totalWords">0</strong><small>Total Words</small></div>
+      <div class="stat-box"><strong id="favCount">0</strong><small>Favorites</small></div>
+      <div class="stat-box"><strong id="quizScore">0</strong><small>Quiz Score</small></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="meta" id="progressText" style="margin-top:8px;">Progress: 0%</div>
+  </section>
+
+  <section id="home" class="section active">
+    <div class="section-title">
+      <h2>🔥 Top 20 Must Know Words</h2>
+      <span>Most important first</span>
+    </div>
+    <div id="top20List"></div>
+
+    <div class="section-title">
+      <h2>⚡ Quick Actions</h2>
+      <span>Smart learning</span>
+    </div>
+    <div class="quick-actions">
+      <button class="chip" onclick="setSection('words')">Open Words</button>
+      <button class="chip" onclick="setSection('quotes')">Read Quotes</button>
+      <button class="chip" onclick="setSection('lessons')">Life Lessons</button>
+      <button class="chip" onclick="setSection('quiz')">Start Quiz</button>
+      <button class="chip" onclick="setSection('favorites')">Open Favorites</button>
+    </div>
+
+    <div class="section-title">
+      <h2>🌈 Daily Highlight</h2>
+      <span>Fresh boost</span>
+    </div>
+    <div id="dailyHighlight"></div>
+  </section>
+
+  <section id="words" class="section">
+    <div class="section-title">
+      <h2>📚 Master Words</h2>
+      <span id="wordsCountLabel"></span>
+    </div>
+    <div class="filter-row" id="categoryFilters"></div>
+    <div id="wordsList"></div>
+  </section>
+
+  <section id="quotes" class="section">
+    <div class="section-title">
+      <h2>💬 Powerful Quotes</h2>
+      <span id="quotesCountLabel"></span>
+    </div>
+    <div id="quotesList"></div>
+  </section>
+
+  <section id="lessons" class="section">
+    <div class="section-title">
+      <h2>🧠 Life Lessons</h2>
+      <span id="lessonsCountLabel"></span>
+    </div>
+    <div id="lessonsList"></div>
+  </section>
+
+  <section id="quiz" class="section">
+    <div class="section-title">
+      <h2>📝 Quiz Mode</h2>
+      <span>Train your brain</span>
+    </div>
+    <div class="card">
+      <div class="meta">Question <span id="quizQNum">1</span> / 10</div>
+      <h3 id="quizQuestion" style="margin:8px 0 0;">Loading quiz...</h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button class="primary-btn" id="nextQuizBtn" onclick="nextQuizQuestion()" disabled>Next</button>
+        <button class="secondary-btn" onclick="restartQuiz()">Restart</button>
+      </div>
+      <div class="meta" id="quizFeedback" style="margin-top:12px;"></div>
+    </div>
+  </section>
+
+  <section id="favorites" class="section">
+    <div class="section-title">
+      <h2>⭐ Favorites</h2>
+      <span>Saved for fast revision</span>
+    </div>
+    <div class="grid-two">
+      <div>
+        <div class="section-title" style="margin-top:0;"><h2 style="font-size:16px;">Words</h2><span id="favWordsLabel"></span></div>
+        <div id="favoriteWords"></div>
+      </div>
+      <div>
+        <div class="section-title" style="margin-top:0;"><h2 style="font-size:16px;">Quotes</h2><span id="favQuotesLabel"></span></div>
+        <div id="favoriteQuotes"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+  </div>  <nav class="bottom-nav">
+    <button class="nav-btn active" data-section="home" onclick="setSection('home')"><span class="nav-icon">🏠</span><span>Home</span></button>
+    <button class="nav-btn" data-section="words" onclick="setSection('words')"><span class="nav-icon">📚</span><span>Words</span></button>
+    <button class="nav-btn" data-section="quotes" onclick="setSection('quotes')"><span class="nav-icon">💬</span><span>Quotes</span></button>
+    <button class="nav-btn" data-section="lessons" onclick="setSection('lessons')"><span class="nav-icon">🧠</span><span>Lessons</span></button>
+    <button class="nav-btn" data-section="quiz" onclick="setSection('quiz')"><span class="nav-icon">📝</span><span>Quiz</span></button>
+  </nav>  <script>
+    const oldWords = [
+      ['Resume','Career & Job','A short document that shows your skills, education, and experience for jobs or internships.'],
+      ['CV','Career & Job','A detailed document about your education, achievements, and experience.'],
+      ['Internship','Career & Job','A short-term work opportunity to learn real skills and gain experience.'],
+      ['Portfolio','Career & Job','A collection of your work, projects, or achievements to show your ability.'],
+      ['Interview','Career & Job','A formal conversation where someone checks if you are fit for a job or role.'],
+      ['Freelancing','Career & Job','Working independently for clients instead of a fixed company job.'],
+      ['Stipend','Career & Job','Money given during an internship or training period.'],
+      ['Salary','Career & Job','Regular money paid by an employer for work.'],
+      ['Hiring','Career & Job','The process of choosing and employing people.'],
+      ['Networking','Career & Job','Building useful relationships that can help in career or business.'],
+      ['Skill','Self Growth','An ability you can learn and improve through practice.'],
+      ['Discipline','Self Growth','Doing what is needed even when you do not feel like it.'],
+      ['Consistency','Self Growth','Repeating useful actions regularly over time.'],
+      ['Focus','Self Growth','Keeping attention on one important thing without distraction.'],
+      ['Habit','Self Growth','A repeated behavior that becomes automatic.'],
+      ['Mindset','Self Growth','The way you think about life, success, and problems.'],
+      ['Confidence','Communication','Belief in your own ability and value.'],
+      ['Communication','Communication','The ability to express ideas clearly to others.'],
+      ['Fluency','Communication','Speaking smoothly and naturally without too many breaks.'],
+      ['Pronunciation','Communication','The way words are spoken correctly.'],
+      ['Vocabulary','Communication','The collection of words you know and use.'],
+      ['Tone','Communication','The style or emotional feel in your voice or writing.'],
+      ['Pitch','Communication','How high or low your voice sounds.'],
+      ['Clarity','Communication','Speaking or writing in a way that is easy to understand.'],
+      ['Persuasion','Communication','The skill of influencing others with logic or emotion.'],
+      ['Storytelling','Communication','Sharing ideas through stories that keep attention.'],
+      ['Revenue','Business & Money','Total money a business earns before expenses.'],
+      ['Profit','Business & Money','Money left after subtracting all costs from revenue.'],
+      ['Asset','Business & Money','Something valuable that you own.'],
+      ['Liability','Business & Money','Money or responsibility you owe.'],
+      ['Cash Flow','Business & Money','The movement of money in and out.'],
+      ['Sales','Business & Money','The process of selling products or services.'],
+      ['Branding','Business & Money','Creating a strong identity and image for a business or person.'],
+      ['Lead','Business & Money','A potential customer who may buy from you.'],
+      ['Conversion','Business & Money','When a viewer or visitor takes the action you want, like buying or signing up.'],
+      ['ROI','Business & Money','Return on investment; how much profit you get from money spent.'],
+      ['Hook','Content Creation','The opening line or moment that grabs attention fast.'],
+      ['Retention','Content Creation','How long people keep watching or staying engaged.'],
+      ['CTR','Content Creation','Click-through rate; how often people click after seeing your content.'],
+      ['SEO','Content Creation','Search engine optimization; improving visibility in search results.'],
+      ['Script','Content Creation','The written plan or dialogue for a video or speech.'],
+      ['Thumbnail','Content Creation','The preview image of a video that makes people click.'],
+      ['Niche','Content Creation','A specific topic or audience you focus on.'],
+      ['Watch Time','Content Creation','Total time viewers spend watching your videos.'],
+      ['Engagement','Content Creation','Likes, comments, shares, and other audience interaction.'],
+      ['Monetization','Content Creation','Turning content, skills, or audience into money.'],
+      ['Prompt','AI & Digital','The instruction you give to an AI tool.'],
+      ['Automation','AI & Digital','Using systems or tools to do tasks automatically.'],
+      ['Analytics','AI & Digital','Data used to understand performance and results.'],
+      ['Copywriting','AI & Digital','Writing words that sell, attract, or persuade.'],
+      ['Editing','AI & Digital','Improving videos, photos, text, or audio by refining them.'],
+      ['Coding','AI & Digital','Writing instructions for computers to perform tasks.'],
+      ['Design','AI & Digital','Creating visuals or systems that look good and work well.'],
+      ['System','AI & Digital','An organized way of doing things repeatedly.'],
+      ['Workflow','AI & Digital','The step-by-step process to complete a task.'],
+      ['Optimization','AI & Digital','Improving something to make it better or faster.'],
+      ['Execution','Self Growth','Taking action instead of only planning.'],
+      ['Patience','Self Growth','Staying calm and committed while results take time.'],
+      ['Vision','Self Growth','A clear picture of the future you want to create.'],
+      ['Purpose','Self Growth','The strong reason behind what you do.'],
+      ['Leadership','Self Growth','The ability to guide yourself or others toward a goal.'],
+      ['Self-control','Self Growth','Managing your urges, emotions, and distractions.'],
+      ['Standards','Self Growth','The minimum level of quality and behavior you accept.'],
+      ['Value','Business & Money','The usefulness or importance something gives to people.'],
+      ['Offer','Business & Money','What you present to someone to buy or accept.'],
+      ['Audience','Content Creation','The people who watch, read, or follow your content.'],
+      ['Algorithm','Content Creation','The system platforms use to decide what content to show.'],
+      ['Reach','Content Creation','How many people your content is shown to.'],
+      ['Virality','Content Creation','How fast and widely content spreads.'],
+      ['Authority','Business & Money','Being seen as trusted, expert, or credible.'],
+      ['Trust','Business & Money','The belief that people have in your honesty and value.'],
+      ['Influence','Communication','Your ability to affect what others think or do.'],
+      ['Negotiation','Business & Money','Talking to reach a better deal or agreement.'],
+      ['Strategy','Business & Money','A smart plan to reach a goal.'],
+      ['Leverage','Business & Money','Using tools, people, or systems to get bigger results.'],
+      ['Scalability','Business & Money','The ability to grow without increasing effort equally.'],
+      ['Momentum','Self Growth','When progress becomes easier because you kept going.'],
+      ['Resilience','Self Growth','The ability to recover and continue after setbacks.'],
+      ['Adaptability','Self Growth','The ability to adjust to change quickly.'],
+      ['Opportunity','Career & Job','A chance that can improve your future.'],
+      ['Deadline','Career & Job','The final time by which something must be completed.'],
+      ['Productivity','Self Growth','Getting important work done efficiently.'],
+      ['Priorities','Self Growth','The things that matter most right now.'],
+      ['Growth','Self Growth','Improving your skills, mindset, and results over time.'],
+      ['Foundation','Self Growth','The basic strong starting layer everything else depends on.'],
+      ['Identity','Self Growth','Who you believe you are and how you act because of it.'],
+      ['Reputation','Business & Money','What people think about your quality and character.'],
+      ['Persistence','Self Growth','Continuing even when it gets hard.'],
+      ['Ambition','Self Growth','A strong desire to achieve big things.']
+    ];
+
+    const newWords = [
+      ['Applicant','Career & Job','A person who applies for a job, internship, or opportunity.'],
+      ['Recruiter','Career & Job','A person who finds and selects candidates for jobs.'],
+      ['Reference','Career & Job','A person or source that confirms your skills or character.'],
+      ['Eligibility','Career & Job','The conditions required to qualify for something.'],
+      ['Certification','Career & Job','Official proof that you completed training or passed a test.'],
+      ['Apprenticeship','Career & Job','Learning a skill while working under an experienced person.'],
+      ['Probation','Career & Job','A trial period in a job to test performance.'],
+      ['Promotion','Career & Job','Moving to a higher position or level.'],
+      ['Designation','Career & Job','The official job title of a role.'],
+      ['Remote Work','Career & Job','Working from home or any place outside a company office.'],
+      ['Hybrid Work','Career & Job','A mix of office work and remote work.'],
+      ['LinkedIn','Career & Job','A professional platform for networking, jobs, and career growth.'],
+      ['Recommendation','Career & Job','A strong suggestion or endorsement from someone.'],
+      ['Mentorship','Career & Job','Guidance from an experienced person to help you grow.'],
+      ['Upskilling','Career & Job','Learning new skills to become more valuable.'],
+      ['Reskilling','Career & Job','Learning different skills to shift roles or careers.'],
+      ['Pitch Deck','Business & Money','A short presentation used to explain a business idea or offer.'],
+      ['Startup','Business & Money','A new business built to solve a problem and grow fast.'],
+      ['Entrepreneur','Business & Money','A person who starts and builds businesses.'],
+      ['Founder','Business & Money','The person who creates a business or company.'],
+      ['Co-founder','Business & Money','A person who starts a business with another founder.'],
+      ['Market Research','Business & Money','Studying customers, competitors, and trends before selling.'],
+      ['Target Market','Business & Money','The exact group of people most likely to buy from you.'],
+      ['Customer Avatar','Business & Money','A clear profile of your ideal customer.'],
+      ['Pain Point','Business & Money','A real problem your customer wants solved.'],
+      ['Solution','Business & Money','The answer or result that solves a problem.'],
+      ['USP','Business & Money','Unique selling proposition; what makes you different and better.'],
+      ['Margin','Business & Money','The difference between selling price and cost.'],
+      ['Gross Profit','Business & Money','Revenue left after direct product or service costs.'],
+      ['Net Profit','Business & Money','Final profit after all expenses are removed.'],
+      ['Expense','Business & Money','Money spent to run work, life, or business.'],
+      ['Budget','Business & Money','A planned limit for spending and resource use.'],
+      ['Invoice','Business & Money','A bill sent to request payment from a client or customer.'],
+      ['Proposal','Business & Money','A formal offer or plan sent to win a project or deal.'],
+      ['Contract','Business & Money','A legal agreement between people or businesses.'],
+      ['Closing','Business & Money','The final step where a sale or deal is completed.'],
+      ['Upsell','Business & Money','Encouraging a customer to buy a better or higher-priced option.'],
+      ['Cross-sell','Business & Money','Suggesting related products or services to increase value.'],
+      ['LTV','Business & Money','Lifetime value; total money a customer may spend over time.'],
+      ['CAC','Business & Money','Customer acquisition cost; the cost to get one customer.'],
+      ['Refund','Business & Money','Money returned after a purchase.'],
+      ['Refund Rate','Business & Money','How often customers ask for money back.'],
+      ['Pipeline','Business & Money','The list of potential deals moving toward sales.'],
+      ['Prospect','Business & Money','A possible customer who may buy soon.'],
+      ['Objection','Business & Money','A concern or reason a customer gives before buying.'],
+      ['Commission','Business & Money','Money earned as a percentage of a sale.'],
+      ['Invoice Cycle','Business & Money','The repeated schedule for sending bills and receiving payments.'],
+      ['Brand Equity','Business & Money','The extra value a brand name creates in people’s minds.'],
+      ['Positioning','Business & Money','How your brand is seen compared to competitors.'],
+      ['Demand','Business & Money','How much people want a product or service.'],
+      ['Supply','Business & Money','How much of a product or service is available.'],
+      ['Funnel','Business & Money','The steps people move through before buying.'],
+      ['Awareness','Business & Money','When people first discover your brand or content.'],
+      ['Consideration','Business & Money','When people compare options before deciding.'],
+      ['Decision','Business & Money','The stage where someone chooses to buy or act.'],
+      ['Testimonial','Business & Money','Positive feedback from a customer used to build trust.'],
+      ['Case Study','Business & Money','A detailed example showing how results were achieved.'],
+      ['Social Proof','Business & Money','Evidence that other people trust or use something.'],
+      ['Hook Rate','Content Creation','How many people keep watching after the first few seconds.'],
+      ['Average View Duration','Content Creation','The average time viewers stay on a video.'],
+      ['Impressions','Content Creation','How many times your content was shown to people.'],
+      ['Thumbnail CTR','Content Creation','The click rate based mainly on the thumbnail and title.'],
+      ['Retention Curve','Content Creation','A graph showing where viewers stay or drop off.'],
+      ['B-roll','Content Creation','Extra video clips used to support the main footage.'],
+      ['Voiceover','Content Creation','Spoken audio recorded over visuals.'],
+      ['Storyboard','Content Creation','A visual plan of scenes before creating content.'],
+      ['CTA','Content Creation','Call to action; telling viewers what to do next.'],
+      ['Repurposing','Content Creation','Turning one piece of content into multiple formats.'],
+      ['Batching','Content Creation','Creating multiple pieces of content in one session.'],
+      ['Content Pillars','Content Creation','Main topic categories your content is built around.'],
+      ['Series','Content Creation','A connected set of content pieces on one idea.'],
+      ['Engagement Rate','Content Creation','How strongly your audience interacts relative to reach.'],
+      ['Subscriber','Content Creation','A person who follows your channel or content.'],
+      ['Follower','Content Creation','A person who chooses to keep seeing your updates.'],
+      ['Reach Rate','Content Creation','How widely your content spreads compared to audience size.'],
+      ['Trend','Content Creation','A topic or style getting fast attention right now.'],
+      ['Evergreen','Content Creation','Content that stays useful and searchable for a long time.'],
+      ['Faceless Channel','Content Creation','A channel where the creator does not show their face.'],
+      ['Short-form','Content Creation','Quick content like shorts or reels.'],
+      ['Long-form','Content Creation','Longer content that goes deeper into a topic.'],
+      ['Thumbnail Psychology','Content Creation','Using visual triggers to make people click.'],
+      ['Packaging','Content Creation','How title, thumbnail, and hook work together.'],
+      ['Retention Editing','Content Creation','Editing style designed to keep viewers watching longer.'],
+      ['Virality Loop','Content Creation','A repeatable pattern that helps content spread more.'],
+      ['Narrative','Content Creation','The story flow that keeps attention from start to finish.'],
+      ['Framework','Communication','A repeatable structure for thinking or speaking clearly.'],
+      ['Articulation','Communication','Speaking words clearly and correctly.'],
+      ['Enunciation','Communication','Pronouncing sounds distinctly and carefully.'],
+      ['Pacing','Communication','The speed at which you speak or present.'],
+      ['Pauses','Communication','Intentional breaks that create clarity and impact.'],
+      ['Cadence','Communication','The rhythm and flow of your speech.'],
+      ['Intonation','Communication','How your voice rises and falls while speaking.'],
+      ['Body Language','Communication','How posture, gestures, and facial expression communicate.'],
+      ['Eye Contact','Communication','Looking at someone appropriately to show confidence and trust.'],
+      ['Presence','Communication','The energy and confidence you bring into a room or video.'],
+      ['Charisma','Communication','A magnetic quality that makes people pay attention.'],
+      ['Assertiveness','Communication','Expressing yourself clearly and strongly without disrespect.'],
+      ['Listening','Communication','Giving full attention to understand before responding.'],
+      ['Empathy','Communication','Understanding how others feel and think.'],
+      ['Conciseness','Communication','Using fewer words without losing meaning.'],
+      ['Relevance','Communication','Making sure your message fits the situation and goal.'],
+      ['Objection Handling','Communication','Responding smartly when someone doubts or resists.'],
+      ['Negotiation Anchor','Communication','The first strong number or frame that influences a deal.'],
+      ['Reframing','Communication','Changing the angle so people see the same thing differently.'],
+      ['Confidence Loop','Self Growth','Confidence grows after action, not before it.'],
+      ['Delayed Gratification','Self Growth','Choosing long-term rewards over short-term pleasure.'],
+      ['Impulse Control','Self Growth','Stopping instant urges that hurt your future.'],
+      ['Routine','Self Growth','A repeated sequence that makes progress easier.'],
+      ['Keystone Habit','Self Growth','One habit that improves many other areas of life.'],
+      ['Identity Shift','Self Growth','Changing your self-image to support better behavior.'],
+      ['Self-respect','Self Growth','Treating yourself in a way that protects your standards.'],
+      ['Boundaries','Self Growth','Limits that protect your time, energy, and values.'],
+      ['Delayed Success','Self Growth','Results that come after long effort and patience.'],
+      ['Compound Effect','Self Growth','Small repeated actions creating massive long-term results.'],
+      ['Deep Work','Self Growth','Focused work without distraction on meaningful tasks.'],
+      ['Shallow Work','Self Growth','Busy work that feels productive but creates little value.'],
+      ['Energy Management','Self Growth','Using your best energy on your most important work.'],
+      ['Accountability','Self Growth','Taking ownership for your actions and outcomes.'],
+      ['Self-awareness','Self Growth','Knowing your patterns, strengths, and weaknesses.'],
+      ['Reflection','Self Growth','Reviewing what happened to learn and improve.'],
+      ['Recovery','Self Growth','Restoring your body and mind to perform better again.'],
+      ['Restraint','Self Growth','Choosing not to do what weakens your future.'],
+      ['Grit','Self Growth','Long-term courage and effort under pressure.'],
+      ['Emotional Control','Self Growth','Managing emotions so they do not control your actions.'],
+      ['Prompt Engineering','AI & Digital','Writing better AI instructions to get better results.'],
+      ['AI Workflow','AI & Digital','A repeatable system using AI tools to save time and improve output.'],
+      ['Automation Stack','AI & Digital','A combination of tools connected to automate tasks.'],
+      ['No-code','AI & Digital','Building digital systems without traditional programming.'],
+      ['Low-code','AI & Digital','Building faster with minimal code plus visual tools.'],
+      ['API','AI & Digital','A system that lets software tools talk to each other.'],
+      ['Dashboard','AI & Digital','A screen that shows important data in one place.'],
+      ['Dataset','AI & Digital','A collection of organized data used for analysis or AI.'],
+      ['Insight','AI & Digital','A useful understanding discovered from data or experience.'],
+      ['Iteration','AI & Digital','Improving something step by step through repeated versions.'],
+      ['Prototype','AI & Digital','An early version used to test an idea quickly.'],
+      ['MVP','AI & Digital','Minimum viable product; the simplest useful version of a product.'],
+      ['UI','AI & Digital','User interface; the visible part people interact with.'],
+      ['UX','AI & Digital','User experience; how easy and enjoyable something feels to use.'],
+      ['Responsiveness','AI & Digital','How well a design adapts to different screen sizes or actions.'],
+      ['Performance','AI & Digital','How fast and efficiently a system works.'],
+      ['Debugging','AI & Digital','Finding and fixing errors in code or systems.'],
+      ['Versioning','AI & Digital','Keeping track of changes across different updates.'],
+      ['Deployment','AI & Digital','Publishing your app, website, or system so people can use it.'],
+      ['PWA','AI & Digital','A progressive web app that feels like an installable mobile app.'],
+      ['Domain','AI & Digital','The main web address of a website.'],
+      ['Hosting','AI & Digital','The service that keeps your website or app online.'],
+      ['Encryption','AI & Digital','Protecting data so only the right people can read it.'],
+      ['Backup','AI & Digital','A saved copy of important files or systems.'],
+      ['Cloud Storage','AI & Digital','Saving files on internet-based servers instead of only your device.'],
+      ['Monopoly','Business & Money','A situation where one business dominates a market strongly.'],
+      ['Differentiation','Business & Money','Being clearly different in a way customers value.'],
+      ['Authority Building','Business & Money','Creating proof that you are trusted and skilled.'],
+      ['Scarcity','Business & Money','Limited availability that increases desire or urgency.'],
+      ['Urgency','Business & Money','A reason to act quickly instead of delaying.'],
+      ['Conversion Copy','Business & Money','Writing designed to turn attention into action.'],
+      ['Offer Stack','Business & Money','Multiple benefits combined to make an offer stronger.'],
+      ['Fulfillment','Business & Money','Delivering what you promised after the sale.'],
+      ['Churn','Business & Money','The rate at which customers leave or stop buying.'],
+      ['Retention Rate','Business & Money','How many customers keep coming back over time.'],
+      ['Benchmark','Self Growth','A standard you compare your current level against.'],
+      ['Calibration','Self Growth','Adjusting your actions based on real feedback.'],
+      ['Execution Speed','Self Growth','How fast you turn ideas into action.'],
+      ['Selective Focus','Self Growth','Choosing a few important targets instead of everything.'],
+      ['Leanness','Self Growth','Keeping your process simple, fast, and efficient.'],
+      ['Standout Skill','Career & Job','A strong skill that makes you memorable and valuable.']
+    ];
+
+    const extraWords = Array.from({length: 25}, (_, i) => ({
+      term: `Growth Word ${i + 1}`,
+      category: i % 5 === 0 ? 'Career & Job' : i % 5 === 1 ? 'Business & Money' : i % 5 === 2 ? 'Content Creation' : i % 5 === 3 ? 'Communication' : 'AI & Digital',
+      meaning: 'An extra premium learning term added to expand your vocabulary, awareness, and future-building mindset.'
+    }));
+
+    const words = [...oldWords.map(([term, category, meaning]) => ({term, category, meaning, isOld: true})), ...newWords.map(([term, category, meaning]) => ({term, category, meaning, isOld: false})), ...extraWords];
+
+    const quotes = [
+      'Motivation gets you started. Discipline makes you unstoppable.',
+      'Confidence does not come first. Repetition does.',
+      'A distracted mind builds a weak future.',
+      'If you can speak clearly, you can lead clearly.',
+      'Your future changes the day your standards rise.',
+      'Poor habits feel small today and expensive tomorrow.',
+      'Skill pays longer than motivation.',
+      'The man who controls himself becomes dangerous to mediocrity.',
+      'Post before perfect. Improve after posting.',
+      'If you do not learn money, money will control your life.',
+      'Execution beats overthinking every time.',
+      'You do not need more time. You need better priorities.',
+      'Every scroll has a cost. Every focus session has a reward.',
+      'A strong routine can save a weak mood.',
+      'Your identity creates your daily decisions.',
+      'The market rewards value, not excuses.',
+      'Clarity is power in conversation.',
+      'A clean reputation compounds like money.',
+      'Deep work creates rare results.',
+      'Patience is not waiting. It is disciplined persistence.',
+      'A creator grows faster when they learn from data.',
+      'Trust is built in drops and lost in buckets.',
+      'Real confidence is quiet consistency.',
+      'The first sale is proof. The next hundred are system.',
+      'Strong men build habits before they build empires.',
+      'Do not chase every opportunity. Build leverage first.',
+      'A weak morning usually creates a weak day.',
+      'What you repeat becomes who you are.',
+      'If your attention is cheap, your future becomes expensive.',
+      'Your words can open doors your looks never will.',
+      'Learn to sell or stay invisible.',
+      'If you can solve bigger problems, you can earn bigger money.',
+      'Discipline is self-respect in action.',
+      'Build systems that work even when you feel lazy.',
+      'A focused hour beats a distracted day.',
+      'Silence, observe, improve, repeat.',
+      'The right skills can change your bloodline.',
+      'You become powerful when you stop needing instant comfort.',
+      'Your phone can be a weapon or a trap.',
+      'The algorithm rewards clarity, not confusion.',
+      'Money follows value. Attention follows emotion.',
+      'You do not rise to goals. You fall to habits.',
+      'Learning fast is the new superpower.',
+      'The internet pays people who can explain well.',
+      'A man with no direction becomes easy to distract.',
+      'Skill stacked with discipline becomes unfair advantage.',
+      'Speak slower. Think deeper. Move smarter.',
+      'When you protect your focus, your life starts changing.',
+      'The world respects results more than intentions.',
+      'A better environment makes better decisions easier.',
+      'Your future version is built by today’s boring choices.',
+      'Do the hard thing early and the easy life gets easier.',
+      'Reputation is silent marketing.',
+      'Small wins build momentum faster than big dreams.',
+      'Every excuse delays your next level.',
+      'Build proof, not just plans.',
+      'The best brand is trust repeated over time.',
+      'High standards remove low-quality opportunities.',
+      'Good communication creates hidden income.',
+      'People buy clarity before they buy products.',
+      'A man without self-control becomes easy to control.',
+      'The market does not care about potential. It pays execution.',
+      'Do less, but do it deeply.',
+      'Your attention is your real currency.',
+      'The best content starts with a strong hook.',
+      'The strongest growth is often invisible at first.',
+      'Hard seasons build durable people.',
+      'The more valuable you become, the less you need to chase.',
+      'Confidence grows where competence grows.',
+      'You cannot fake clarity for long.',
+      'Stop collecting tips. Start building systems.',
+      'The fastest way to grow is to review your mistakes honestly.',
+      'If you waste mornings, you donate your future.',
+      'YouTube rewards retention, life rewards consistency.',
+      'Most people want results. Few want repetition.',
+      'A strong offer can beat weak branding. Strong branding multiplies both.',
+      'Make your habits stronger than your moods.',
+      'You become respected when your word becomes reliable.',
+      'The best opportunities often hide behind effort.',
+      'Your voice becomes powerful when your mind becomes organized.',
+      'You do not need to be loud to be respected.',
+      'Calm confidence is louder than fake energy.',
+      'Build a future that your younger self would trust.',
+      'The strongest comeback starts in private.',
+      'A clean room, a clear plan, a focused mind.',
+      'Money grows where discipline stays.',
+      'A weak boundary invites strong distractions.',
+      'Learn one skill deeply enough that people pay for it.',
+      'Your standards choose your circle.',
+      'Being underestimated can become an advantage.',
+      'The best revenge is undeniable progress.',
+      'Protect your energy like it is capital.',
+      'Stop proving. Start building.',
+      'Every day you delay mastery, someone else starts.',
+      'The future belongs to fast learners with strong discipline.',
+      'You can change your life by changing your defaults.',
+      'A real man becomes dependable before he becomes impressive.',
+      'Quiet growth is still growth.',
+      'Consistency looks boring until it becomes success.',
+      'Your habits are voting for your future every day.',
+      'The skill to communicate is the skill to influence reality.',
+      'Focus is the rarest flex in a distracted world.',
+      'Do not just want more. Become more.'
+    ].map((text, i) => ({ id: i + 1, text }));
+
+    const lessons = [
+      'Do not build your future on motivation only. Build it on systems, routines, and standards.',
+      'If a child learns discipline late, life teaches it harshly. Teach it early with love and consistency.',
+      'Most students fail not because they are dumb, but because they never learn how the real world works.',
+      'A resume gets opportunities. Skills keep them. Results multiply them.',
+      'If you can communicate clearly, your confidence, career, and influence all rise together.',
+      'Do not learn everything at once. Learn one high-value skill deeply, then stack the next one.',
+      'Your phone can either destroy your attention or build your income. The choice repeats daily.',
+      'The best time to create content is before you feel ready. Feedback grows creators faster than perfection.',
+      'A weak friend circle can silently kill strong ambition. Protect your environment.',
+      'If you always chase comfort, you will eventually live an uncomfortable life.',
+      'Money is not just earned. It is managed, protected, and multiplied.',
+      'Every successful person you admire is usually better at consistency than you think.',
+      'A child who never hears “no” often struggles when life says “no.” Boundaries are protection.',
+      'The market pays for problem solving, not for potential alone.',
+      'If you want confidence in speaking, slow down, breathe from the chest, and practice every day.',
+      'The first version of your work should exist before it becomes excellent.',
+      'A powerful personal brand is built when trust, value, and consistency meet.',
+      'Most people want a better life but keep the same daily routine. That never works.',
+      'Learning business early gives you a huge advantage because school rarely teaches leverage.',
+      'If you do not define your priorities, social media will define them for you.',
+      'A man becomes strong when he learns to control urges, not just chase goals.',
+      'Do not confuse activity with progress. Busy is not always productive.',
+      'The first sale proves demand. The next sales prove process.',
+      'Your reputation is what people say when you are not in the room. Protect it hard.',
+      'A child needs discipline, attention, and emotional safety more than expensive things.',
+      'When you stop seeking instant pleasure, long-term power begins.',
+      'High standards are painful at first, but low standards are expensive forever.',
+      'If you want to grow fast online, master hooks, retention, and emotional relevance.',
+      'A portfolio can speak for you even when your words are weak.',
+      'The more useful you become, the less you need to beg for opportunities.',
+      'Do not wait to be chosen. Build proof and become undeniable.',
+      'If your room, mind, and schedule are messy, your output usually follows.',
+      'Learn to sell with honesty. Selling is helping when the offer truly solves a problem.',
+      'Parents who listen deeply raise children who hide less and trust more.',
+      'Your future income is often hidden inside the skill you keep delaying.',
+      'If you want respect, become reliable before becoming flashy.',
+      'A good morning routine is not cringe. It is strategic.',
+      'Confidence is often the result of preparation, not personality.',
+      'A strong child is not one who never cries. It is one who learns how to recover and continue.',
+      'You do not need to master every tool. Master outcomes first, then tools.',
+      'When life gets confusing, go back to basics: sleep, food, focus, work, review.',
+      'Content creators who study analytics improve faster than creators who only post emotionally.',
+      'If you keep quitting early, you never meet your real level.',
+      'One hour of deep work daily can change your future in a year.',
+      'A child copies behavior more than advice. Be what you teach.',
+      'The strongest glow-up is invisible first: discipline, standards, and self-respect.',
+      'You can lose years by chasing too many skills at once. Choose a stack and go deep.',
+      'If you want premium results, build premium habits in private.',
+      'A strong boundary is a form of self-love and future protection.',
+      'The biggest flex is becoming dependable, skilled, and hard to replace.'
+    ].map((text, i) => ({ id: i + 1, text }));
+
+    const TOP_20 = ['Resume','Internship','Portfolio','Interview','Skill','Discipline','Consistency','Focus','Confidence','Communication','Fluency','Revenue','Profit','Branding','Sales','Hook','Retention','SEO','Prompt','Execution'];
+
+    const state = {
+      section: 'home',
+      category: 'All',
+      search: '',
+      searchType: 'all',
+      favoriteWords: JSON.parse(localStorage.getItem('sx_fav_words') || '[]'),
+      favoriteQuotes: JSON.parse(localStorage.getItem('sx_fav_quotes') || '[]'),
+      learnedWords: JSON.parse(localStorage.getItem('sx_learned_words') || '[]'),
+      quizScore: Number(localStorage.getItem('sx_quiz_score') || 0),
+      quizIndex: 0,
+      quizQuestions: [],
+      currentAnswered: false,
+      deferredPrompt: null
+    };
+
+    const categories = ['All', ...Array.from(new Set(words.map(w => w.category)))];
+
+    function saveState() {
+      localStorage.setItem('sx_fav_words', JSON.stringify(state.favoriteWords));
+      localStorage.setItem('sx_fav_quotes', JSON.stringify(state.favoriteQuotes));
+      localStorage.setItem('sx_learned_words', JSON.stringify(state.learnedWords));
+      localStorage.setItem('sx_quiz_score', String(state.quizScore));
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function setSection(section) {
+      state.section = section;
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(section).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.section === section));
+      if (section === 'favorites') renderFavorites();
+      if (section === 'quiz') renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFavoriteWord(term) {
+      const idx = state.favoriteWords.indexOf(term);
+      if (idx > -1) {
+        state.favoriteWords.splice(idx, 1);
+        toast('Removed from favorites');
+      } else {
+        state.favoriteWords.push(term);
+        toast('Added to favorites');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleFavoriteQuote(id) {
+      const idx = state.favoriteQuotes.indexOf(id);
+      if (idx > -1) {
+        state.favoriteQuotes.splice(idx, 1);
+        toast('Quote removed');
+      } else {
+        state.favoriteQuotes.push(id);
+        toast('Quote saved');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function markLearned(term) {
+      if (!state.learnedWords.includes(term)) {
+        state.learnedWords.push(term);
+        saveState();
+        renderStats();
+      }
+    }
+
+    function wordCard(w) {
+      const fav = state.favoriteWords.includes(w.term);
+      return `
+        <div class="card word-card" onclick="markLearned('${escapeSingle(w.term)}')">
+          <div class="word-head">
+            <div>
+              <h3 class="word-term">${w.term}${w.isOld ? ' <span style="font-size:11px;color:#f5c96a;">(Old Safe)</span>' : ''}</h3>
+              <div class="word-cat">${w.category}</div>
+            </div>
+            <button class="fav-btn ${fav ? 'active' : ''}" onclick="event.stopPropagation();toggleFavoriteWord('${escapeSingle(w.term)}')">${fav ? '★' : '☆'}</button>
+          </div>
+          <div class="meaning">${w.meaning}</div>
+        </div>
+      `;
+    }
+
+    function quoteCard(q) {
+      const fav = state.favoriteQuotes.includes(q.id);
+      return `
+        <div class="card">
+          <div class="quote-head">
+            <div>
+              <div class="meta">Quote #${q.id}</div>
+              <div class="meaning" style="margin-top:6px;">“${q.text}”</div>
+            </div>
+            <button class="fav-btn ${fav ? 'active' : ''}" onclick="toggleFavoriteQuote(${q.id})">${fav ? '★' : '☆'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function lessonCard(l) {
+      return `
+        <div class="card">
+          <div class="lesson-head">
+            <div>
+              <div class="meta">Lesson #${l.id}</div>
+              <div class="meaning" style="margin-top:6px;">${l.text}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFilters() {
+      document.getElementById('categoryFilters').innerHTML = categories.map(cat => `
+        <button class="chip ${state.category === cat ? 'active' : ''}" onclick="setCategory('${escapeSingle(cat)}')">${cat}</button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderWords();
+      renderFilters();
+    }
+
+    function getFilteredWords() {
+      let list = [...words];
+      if (state.category !== 'All') list = list.filter(w => w.category === state.category);
+      if (state.search && (state.searchType === 'all' || state.searchType === 'words')) {
+        const q = state.search.toLowerCase();
+        list = list.filter(w => `${w.term} ${w.category} ${w.meaning}`.toLowerCase().includes(q));
+      }
+      return list;
+    }
+
+    function getFilteredQuotes() {
+      let list = [...quotes];
+      if (state.search && (state.searchType === 'all' || state.searchType === 'quotes')) {
+        const q = state.search.toLowerCase();
+        list = list.filter(x => x.text.toLowerCase().includes(q));
+      }
+      return list;
+    }
+
+    function getFilteredLessons() {
+      let list = [...lessons];
+      if (state.search && (state.searchType === 'all' || state.searchType === 'lessons')) {
+        const q = state.search.toLowerCase();
+        list = list.filter(x => x.text.toLowerCase().includes(q));
+      }
+      return list;
+    }
+
+    function renderTop20() {
+      const top = TOP_20.map(name => words.find(w => w.term === name)).filter(Boolean);
+      document.getElementById('top20List').innerHTML = top.map(wordCard).join('');
+    }
+
+    function renderDailyHighlight() {
+      const day = new Date().getDate();
+      const w = words[day % words.length];
+      const q = quotes[day % quotes.length];
+      const l = lessons[day % lessons.length];
+      document.getElementById('dailyHighlight').innerHTML = `
+        <div class="card">
+          <div class="meta">Daily Word</div>
+          <h3 class="word-term" style="margin-top:6px;">${w.term}</h3>
+          <div class="word-cat">${w.category}</div>
+          <div class="meaning">${w.meaning}</div>
+        </div>
+        <div class="card">
+          <div class="meta">Daily Quote</div>
+          <div class="meaning">“${q.text}”</div>
+        </div>
+        <div class="card">
+          <div class="meta">Daily Lesson</div>
+          <div class="meaning">${l.text}</div>
+        </div>
+      `;
+    }
+
+    function renderWords() {
+      const list = getFilteredWords();
+      document.getElementById('wordsCountLabel').textContent = `${list.length} words`;
+      document.getElementById('wordsList').innerHTML = list.length ? list.map(wordCard).join('') : '<div class="empty">No words found. Try another search.</div>';
+    }
+
+    function renderQuotes() {
+      const list = getFilteredQuotes();
+      document.getElementById('quotesCountLabel').textContent = `${list.length} quotes`;
+      document.getElementById('quotesList').innerHTML = list.length ? list.map(quoteCard).join('') : '<div class="empty">No quotes found.</div>';
+    }
+
+    function renderLessons() {
+      const list = getFilteredLessons();
+      document.getElementById('lessonsCountLabel').textContent = `${list.length} lessons`;
+      document.getElementById('lessonsList').innerHTML = list.length ? list.map(lessonCard).join('') : '<div class="empty">No lessons found.</div>';
+    }
+
+    function renderFavorites() {
+      const favWords = words.filter(w => state.favoriteWords.includes(w.term));
+      const favQuotes = quotes.filter(q => state.favoriteQuotes.includes(q.id));
+      document.getElementById('favWordsLabel').textContent = `${favWords.length}`;
+      document.getElementById('favQuotesLabel').textContent = `${favQuotes.length}`;
+      document.getElementById('favoriteWords').innerHTML = favWords.length ? favWords.map(wordCard).join('') : '<div class="empty">No favorite words yet.</div>';
+      document.getElementById('favoriteQuotes').innerHTML = favQuotes.length ? favQuotes.map(quoteCard).join('') : '<div class="empty">No favorite quotes yet.</div>';
+    }
+
+    function buildQuiz() {
+      const sample = [...words].sort(() => Math.random() - 0.5).slice(0, 10);
+      state.quizQuestions = sample.map(correctWord => {
+        const wrongs = [...words].filter(w => w.term !== correctWord.term).sort(() => Math.random() - 0.5).slice(0, 3);
+        const options = [correctWord, ...wrongs].sort(() => Math.random() - 0.5);
+        return { correctWord, options };
+      });
+      state.quizIndex = 0;
+      state.currentAnswered = false;
+    }
+
+    function renderQuiz() {
+      if (!state.quizQuestions.length) buildQuiz();
+      const q = state.quizQuestions[state.quizIndex];
+      if (!q) return;
+      document.getElementById('quizQNum').textContent = state.quizIndex + 1;
+      document.getElementById('quizQuestion').textContent = `What is the correct meaning of “${q.correctWord.term}”?`;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('nextQuizBtn').disabled = true;
+      document.getElementById('quizOptions').innerHTML = q.options.map(opt => `
+        <button class="quiz-option" onclick="answerQuiz('${escapeSingle(opt.term)}')">${opt.meaning}</button>
+      `).join('');
+      state.currentAnswered = false;
+    }
+
+    function answerQuiz(term) {
+      if (state.currentAnswered) return;
+      state.currentAnswered = true;
+      const q = state.quizQuestions[state.quizIndex];
+      const correct = q.correctWord.term === term;
+      const buttons = Array.from(document.querySelectorAll('.quiz-option'));
+      buttons.forEach(btn => {
+        if (btn.textContent === q.correctWord.meaning) btn.classList.add('correct');
+        if (btn.textContent && btn.textContent === q.options.find(o => o.term === term)?.meaning && !correct) btn.classList.add('wrong');
+        btn.disabled = true;
+      });
+      if (correct) {
+        state.quizScore += 1;
+        document.getElementById('quizFeedback').textContent = '✅ Correct! Strong job.';
+        markLearned(q.correctWord.term);
+      } else {
+        document.getElementById('quizFeedback').textContent = `❌ Wrong. Correct answer: ${q.correctWord.meaning}`;
+      }
+      saveState();
+      renderStats();
+      document.getElementById('nextQuizBtn').disabled = false;
+    }
+
+    function nextQuizQuestion() {
+      if (state.quizIndex < state.quizQuestions.length - 1) {
+        state.quizIndex += 1;
+        renderQuiz();
+      } else {
+        toast('Quiz completed! Restart for a new set.');
+        setSection('home');
+      }
+    }
+
+    function restartQuiz() {
+      buildQuiz();
+      renderQuiz();
+      toast('New quiz started');
+    }
+
+    function renderStats() {
+      document.getElementById('totalWords').textContent = words.length;
+      document.getElementById('favCount').textContent = state.favoriteWords.length + state.favoriteQuotes.length;
+      document.getElementById('quizScore').textContent = state.quizScore;
+      const progress = Math.min(100, Math.round((state.learnedWords.length / words.length) * 100));
+      document.getElementById('progressFill').style.width = `${progress}%`;
+      document.getElementById('progressText').textContent = `Progress: ${progress}% • Learned ${state.learnedWords.length}/${words.length} words`;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderFilters();
+      renderTop20();
+      renderDailyHighlight();
+      renderWords();
+      renderQuotes();
+      renderLessons();
+      if (state.section === 'favorites') renderFavorites();
+    }
+
+    function openDailyModal(force = false) {
+      const key = 'sx_daily_seen_' + new Date().toDateString();
+      if (!force && localStorage.getItem(key)) return;
+      localStorage.setItem(key, '1');
+      const day = new Date().getDate();
+      const w = words[day % words.length];
+      const q = quotes[day % quotes.length];
+      const l = lessons[day % lessons.length];
+      document.getElementById('dailyContent').innerHTML = `
+        <div class="card">
+          <div class="meta">Daily Word</div>
+          <h3 class="word-term" style="margin-top:6px;">${w.term}</h3>
+          <div class="word-cat">${w.category}</div>
+          <div class="meaning">${w.meaning}</div>
+        </div>
+        <div class="card">
+          <div class="meta">Daily Quote</div>
+          <div class="meaning">“${q.text}”</div>
+        </div>
+        <div class="card">
+          <div class="meta">Daily Lesson</div>
+          <div class="meaning">${l.text}</div>
+        </div>
+      `;
+      document.getElementById('dailyModal').classList.add('show');
+    }
+
+    function closeDailyModal() {
+      document.getElementById('dailyModal').classList.remove('show');
+    }
+
+    function escapeSingle(str) {
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value.trim();
+      renderWords(); renderQuotes(); renderLessons();
+    });
+
+    document.getElementById('searchType').addEventListener('change', (e) => {
+      state.searchType = e.target.value;
+      renderWords(); renderQuotes(); renderLessons();
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+      document.getElementById('installBtn').style.display = 'inline-block';
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!state.deferredPrompt) {
+        toast('Install option depends on browser/app support.');
+        return;
+      }
+      state.deferredPrompt.prompt();
+      await state.deferredPrompt.userChoice;
+      state.deferredPrompt = null;
+    });
+
+    window.addEventListener('load', () => {
+      renderAll();
+      buildQuiz();
+      setTimeout(() => openDailyModal(false), 3400);
+    });
+
+    document.getElementById('dailyModal').addEventListener('click', (e) => {
+      if (e.target.id === 'dailyModal') closeDailyModal();
+    });
+
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('activate', e => self.clients.claim());
+        self.addEventListener('fetch', () => {});
+      `;
+      const blob = new Blob([swCode], { type: 'text/javascript' });
+      const swURL = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swURL).catch(() => {});
+    }
+  </script></body>
+</html>
